@@ -2,6 +2,7 @@
 #include <iostream>
 #include <lgpio.h>
 #include <stdexcept>
+#include <algorithm>
 #include <thread>
 
 Thruster::Thruster(int pin, int handle, int speed /*= 0*/, int cycle /*= 50*/)
@@ -33,11 +34,7 @@ int Thruster::sendMotorPWM() {
 }
 
 int Thruster::setSpeed(float newSpeed) {
-  this->speed = newSpeed;
-  if (newSpeed < -1.0 || newSpeed > 1.0) {
-    // TODO clamp here instead   ?
-    throw new std::logic_error("Motor Speed out of range");
-  }
+  this->speed = std::clamp(newSpeed, -1.0f, 1.0f);
   return sendMotorPWM();
 }
 
