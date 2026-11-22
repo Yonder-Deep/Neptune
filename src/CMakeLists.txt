@@ -77,6 +77,7 @@ target_link_libraries(neptune gps_drivers)
 
 #Testing
 enable_testing()
+add_subdirectory(control)
 
 add_executable(
   thruster_test
