@@ -1,6 +1,7 @@
 # Starting documentation
 This will walk you through running a simulated run of the code from a fresh install.
 This guide assumes you are using visual studio code. If you don't use vscode, you will need to start or access the docker container through your choice of IDE's container management tools. Adding sections to Docker.md for other ides would be greatly appreciated.
+
 ## Installs
 
 **Install git:**
@@ -33,28 +34,23 @@ This guide assumes you are using visual studio code. If you don't use vscode, yo
 ## Start Simulation
 - Open the Neptune-Sim directory cloned in the first step. From within the root directory, run `webots worlds/neptune_meters.wbt`.
 - The simulation window should open, and the console will stall with no output. However, the robot hasn't got any movement commands yet, so it will stay still
+- For more information, see the [neptune_sim README](https://github.com/Yonder-Deep/Neptune_sim/README.md).
 
 ## Start Onboard
 - Open the Neptune repository in your IDE.
 - Launch the docker container: Consult Docker.md for IDE specific instructions
-- Once you are in the docker container, run:
+- Then run `make build` from either the repo root or from `neptune/`.
+This will generate the build artifacts, which will be outputted in `build/bin`.
 ```bash
-cd src
-mkdir build
-cd build
-cmake ..
-make
+> ls build/bin/
+neptune neptune_sim [more executable files like tests]
 ```
-This will generate the build artifacts. If you run `ls`, you should see some executables generated:
+- **neptune** is for running with real hardware hooked up, which often only happens on the pi
+- **neptune_sim** is for using the simulated "hardware" in the webots simulation, so you will likely run this when developing locally
+
+After you have entered the container, either via your IDE or via `make enter`, you will simply call them like any other executable:
 ```bash
-> ls
-neptune neptune_sim ...(more files)
+./build/bin/neptune
+# or
+./build/bin/neptune_sim
 ```
-The two executables that matter are neptune and neptune_sim:
-- neptune is for running with real hardware hooked up, which often only happens on the pi
-- neptune_sim is for using the simulated "hardware" in the webots simulation
-To run the code, run the neptune sim exe
-```bash
-./neptune_sim
-```
-This will start the code. If a motor is turned on, it should change in the webots simulation
