@@ -1,0 +1,52 @@
+name: Lint, format, build, test
+
+on:
+  push:
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare xrepo directories
+        run: mkdir -p /tmp/xmake_cache neptune/build/.xrepo
+
+      - name: Cache xrepo directories
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/xmake_cache
+            neptune/build/.xrepo
+          key: ${{ runner.os }}-xrepo-${{ hashFiles('neptune/src/**/CMakeLists.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-xrepo-
+
+      - name: Inject special CI mount into devcontainer.json
+        run: |
+          ls -la &&
+          cd neptune/.devcontainer/ &&
+          jq '.mounts += ["source=/tmp/xmake_cache,target=/home/yonder/.xmake,type=bind"]' \
+          devcontainer.json > devcontainer.ci.json &&
+          mv -f devcontainer.ci.json devcontainer.json
+          ls -la
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and run inside devcontainer
+        uses: devcontainers/ci@v0.3
+        with:
+          subFolder: neptune/
+          imageName: ghcr.io/yonder-deep/neptune-devcontainer
+          cacheFrom: ghcr.io/yonder-deep/neptune-devcontainer
+          push: always
+          runCmd: printenv && which cmake && cmake --version && make ci

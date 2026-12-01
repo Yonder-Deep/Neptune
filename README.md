@@ -1,8 +1,25 @@
-# Neptune
-Yonder Deep 2026
+<div align="center">
+    <img src="https://github.com/Yonder-Deep/Neptune/blob/main/logo.png" alt="Yonder Deep Logo" width="200">
+    <h1>Neptune</h1>
+    <p>Software for Yonder Deep's 2026 - 2027 USV</p>
+</div>
 
-## To Get Started:
-READ DOCS/StartHere.md
+## Getting Started:
+The project is divided such that onboard C++ code resides within [**neptune/**](neptune/) and the Python/Typescript GUI is found in [**web_app/**](web_app/). The simulation software is separately developed at [**Yonder-Deep/Neptune-sim**](https://github.com/Yonder-Deep/Neptune-sim).
+
+### The C++ Container in [**neptune/**](neptune/)
+After cloning this repository, ensure you have both **Make** (likely already on your system) and a recent-ish version of **Docker** installed and available on your path. The docker container is orchestrated via [devcontainers](https://containers.dev/).
+* If you are using VSCode, you can use the [devcontainers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
+* Otherwise, install the [devcontainers cli](https://github.com/devcontainers/cli), either by their included [shell script](https://github.com/devcontainers/cli#install-script) or via `npm install -g @devcontainers/cli`.
+
+The project is intended to be run primarily via **Make**. Calling `make` or `make help` in the repo root or in [**neptune/**](neptune/) will print a help message with the list of Make commands. You must build and run the docker container by either manipulating the VSCode extension (see [**Docs/Docker.md**](Docs/Docker.md)), or from the CLI you may run `make container` to build the container and `make up` to launch it. (Ensure `dockerd` is active, it is required for the container to build or run). Once built, the container need not be rebuilt in order to relaunch it, unless changes to the container are desired.
+
+Assuming the container is running, you may type `make enter` to enter a bash shell inside the container or `make build` to build the code (binaries output into `build/bin/`). Consult `make help` for additional commands.
+
+More detailed info at [`Docs/StartHere.md`](Docs/StartHere.md).
+
+### The Python/Typescript in [**web_app/**](web_app/)
+See [**web_app/README.md**](web_app/README.md).
 
 ## Branch and Commit Management
 

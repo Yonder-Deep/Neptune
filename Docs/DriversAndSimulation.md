@@ -1,6 +1,7 @@
 # Drivers and Simulation
 Drivers are classes in the codebase that interface with some hardware component, for example motors or gps.
 Its not possible for use to constantly test our code on the actual hardware, nor can we realistically develop code without testing that the logic is correct. Simulation allows us to test higher level logic without being dependent on actual hardware.
+
 ## Creating a Driver
 In order to create a driver, you'll need to create 3 classes:
 - A parent class, that says what this piece of hardware *does* but does *not* define how to do it. This should be a mostly blank abstract class.

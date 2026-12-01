@@ -1,8 +1,8 @@
 # Nautilus Web App
 
 ## Quick Start
-* Ensure system dependencies: `python3.9+` with `pip`, and `nodejs` with `npm`.
-* If you would like to change any of the configuration options (scroll for reference), do `cp ./data/config.yaml ./data/local/`, and override anything that you would like to.
+* Ensure you have these dependencies: `python3.9+` with `pip`, and `nodejs` with `npm`.
+* If you would like to change any of the configuration options (reference is [here](#configuration-reference)), do `cp ./data/config.yaml ./data/local/`, and override anything that you would like to.
 * Establish a IP interface between the machine running this base station code and the machine running the AUV code. This can be done with Wi-Fi, Wi-Fi HaLow, Ethernet, PPP over a serial port, or any other method.
 * If running both sides locally, communicating over `localhost` will work perfectly fine.
 * If on MacOS, run `build.sh` and `startup.sh`.
