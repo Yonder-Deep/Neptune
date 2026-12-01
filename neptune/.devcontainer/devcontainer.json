@@ -19,5 +19,5 @@
         }
     },
     "remoteUser": "yonder",
-    "updateRemoteUserUID": false
+    "updateRemoteUserUID": true
 }

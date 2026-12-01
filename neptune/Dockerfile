@@ -6,7 +6,8 @@ FROM ubuntu:latest
 ARG USERNAME=yonder
 ARG OLD_USERNAME=ubuntu
 # Rename the default user off ubuntu. 
-RUN usermod -l "$USERNAME" -d "/home/$USERNAME" -m "$OLD_USERNAME"
+RUN usermod -l ${USERNAME} ${OLD_USERNAME} \
+    && groupmod -n ${USERNAME} ${OLD_USERNAME}
 
 
 # Install dev dependencies
