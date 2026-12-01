@@ -4,13 +4,20 @@
         "dockerfile": "../Dockerfile"
     },
     "runArgs": [
-        "--env", "CONTAINER_ACTIVE=true"
+        "--env",
+        "CONTAINER_ACTIVE=true",
+        "--add-host=host.docker.internal:host-gateway"
     ],
     "customizations": {
         "vscode": {
             "extensions": [
                 "ms-vscode.cpptools-extension-pack"
-            ]
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
         }
-    }
+    },
+    "remoteUser": "yonder",
+    "updateRemoteUserUID": false
 }

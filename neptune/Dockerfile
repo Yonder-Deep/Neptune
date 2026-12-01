@@ -2,15 +2,12 @@ FROM ubuntu:latest
 
 # Set up the `yonder` user as a sudoer
 # (Xrepo/xmake will not work without a non-root user)
+# Ensure the name here always matches the remote user in devcontainer.json
 ARG USERNAME=yonder
-ARG USER_UID=1001
-ARG USER_GID=$USER_UID
-RUN apt-get update && apt-get install -y sudo \
-    && groupadd --gid $USER_GID $USERNAME \
-    && useradd --uid $USER_UID --gid $USER_GID -m $USERNAME \
-    && mkdir -p /etc/sudoers.d \
-    && echo $USERNAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME \
-    && chmod 0440 /etc/sudoers.d/$USERNAME
+ARG OLD_USERNAME=ubuntu
+# Rename the default user off ubuntu. 
+RUN usermod -l "$USERNAME" -d "/home/$USERNAME" -m "$OLD_USERNAME"
+
 
 # Install dev dependencies
 RUN apt-get update -y && apt-get install -y \
